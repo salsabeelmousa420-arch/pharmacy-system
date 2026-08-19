@@ -1,0 +1,234 @@
+:root {
+    --primary: #12876b;
+    --primary-dark: #0d6350;
+    --primary-light: #e6f5f1;
+    --accent: #2e9c7f;
+    --danger: #d9455f;
+    --warning: #e0a12c;
+    --bg: #f4f7f8;
+    --sidebar-w: 250px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, 'Arial', sans-serif;
+    background: var(--bg);
+    color: #22333b;
+    margin: 0;
+}
+
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+    width: var(--sidebar-w);
+    background: linear-gradient(180deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    flex-shrink: 0;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 18px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+.sidebar-brand i { font-size: 2rem; }
+.sidebar-brand h5 { margin: 0; font-weight: 800; }
+.sidebar-brand small { opacity: .8; }
+
+.sidebar-nav {
+    flex: 1;
+    padding: 16px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.sidebar-nav a {
+    color: #eafff8;
+    text-decoration: none;
+    padding: 11px 14px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    transition: background .15s;
+}
+.sidebar-nav a i { font-size: 1.1rem; width: 20px; text-align: center; }
+.sidebar-nav a:hover { background: rgba(255,255,255,.12); }
+.sidebar-nav a.active { background: #fff; color: var(--primary-dark); }
+
+.sidebar-footer { padding: 14px; border-top: 1px solid rgba(255,255,255,.15); }
+.sidebar-role-badge { margin-bottom: 10px; text-align: center; }
+.sidebar-role-badge .badge { font-size: .78rem; padding: 6px 14px; border-radius: 20px; font-weight: 700; }
+.badge-admin { background: #fff; color: var(--primary-dark); }
+.badge-cashier { background: rgba(255,255,255,.18); color: #fff; }
+.logout-link { color: #ffd9d9 !important; }
+
+/* ===== Main content ===== */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.topbar {
+    background: #fff;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.page-title { font-weight: 800; color: var(--primary-dark); }
+.topbar-user { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #445; }
+.topbar-user i { font-size: 1.6rem; color: var(--primary); }
+.btn-toggle-sidebar { background: none; border: none; font-size: 1.4rem; color: var(--primary-dark); }
+
+.page-content { padding: 24px; flex: 1; }
+
+.page-footer {
+    text-align: center;
+    padding: 14px;
+    color: #8a9a9e;
+    font-size: .85rem;
+    border-top: 1px solid #e3e8e9;
+    background: #fff;
+}
+
+/* ===== Cards / widgets ===== */
+.stat-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.05);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 100%;
+}
+.stat-card .icon-box {
+    width: 54px; height: 54px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    color: #fff;
+    flex-shrink: 0;
+}
+.stat-card h3 { margin: 0; font-weight: 800; }
+.stat-card p { margin: 0; color: #758; font-size: .9rem; }
+
+.bg-teal { background: var(--primary); }
+.bg-orange { background: var(--warning); }
+.bg-red { background: var(--danger); }
+.bg-blue { background: #3474eb; }
+
+.card-panel {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.05);
+    padding: 20px;
+}
+
+.table thead th {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 700;
+    border-bottom: none;
+}
+.table td, .table th { vertical-align: middle; }
+
+.badge-low { background: var(--danger); }
+.badge-soon { background: var(--warning); color: #3a2c00; }
+.badge-ok { background: var(--primary); }
+
+.btn-primary-app {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+.btn-primary-app:hover { background: var(--primary-dark); color: #fff; }
+
+.report-type-tabs .nav-link { color: var(--primary-dark); font-weight: 600; border-radius: 10px; margin-left: 6px; }
+.report-type-tabs .nav-link.active { background: var(--primary); color: #fff; }
+
+/* ===== Login page ===== */
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-dark), var(--accent));
+    padding: 20px;
+}
+.login-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 40px 34px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+    text-align: center;
+}
+.login-card .icon-circle {
+    width: 74px; height: 74px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem;
+    margin: 0 auto 14px;
+}
+
+/* ===== POS (sales) ===== */
+.pos-item-row td { vertical-align: middle; }
+.medicine-search-results {
+    position: absolute;
+    z-index: 20;
+    background: #fff;
+    width: 100%;
+    max-height: 260px;
+    overflow-y: auto;
+    border: 1px solid #dde3e4;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
+    margin-top: 4px;
+}
+.medicine-search-results .result-item {
+    padding: 10px 14px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f2f3;
+}
+.medicine-search-results .result-item:hover { background: var(--primary-light); }
+
+@media (max-width: 991px) {
+    .sidebar {
+        position: fixed;
+        right: -260px;
+        z-index: 1050;
+        transition: right .2s;
+    }
+    .sidebar.show { right: 0; }
+}
+
+/* Print invoice */
+@media print {
+    .no-print { display: none !important; }
+    .main-content, .app-wrapper { display: block; }
+    body { background: #fff; }
+}
